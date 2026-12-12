@@ -126,7 +126,7 @@ func (n *Node) FindByValue(value Value) Tree {
 		if reflect.DeepEqual(node.Value, value) {
 			return node
 		}
-		if v := node.FindByMeta(value); v != nil {
+		if v := node.FindByValue(value); v != nil {
 			return v
 		}
 	}
