@@ -3,6 +3,7 @@ package treeprint
 import (
 	"fmt"
 	"testing"
+	"unsafe"
 
 	"github.com/stretchr/testify/assert"
 )
@@ -103,15 +104,19 @@ func TestFromStructTypeSize(t *testing.T) {
 	assert.NoError(err)
 
 	actual := tree.String()
-	expected := `.
-├── [16]  one
-├── [8]  two
-└── [72]  Three
-    ├── [24]  SubOne
-    ├── [24]  SubTwo
-    └── [24]  SubThree
+	var value typeStruct
+	expected := fmt.Sprintf(`.
+├── [%d]  one
+├── [%d]  two
+└── [%d]  Three
+    ├── [%d]  SubOne
+    ├── [%d]  SubTwo
+    └── [%d]  SubThree
         └── [8]  inner_three
-`
+`,
+		unsafe.Sizeof(value.One), unsafe.Sizeof(value.Two), unsafe.Sizeof(value.Three),
+		unsafe.Sizeof(value.Three.SubOne), unsafe.Sizeof(value.Three.SubTwo), unsafe.Sizeof(value.Three.SubThree),
+	)
 	assert.Equal(expected, actual)
 }
 
