@@ -315,3 +315,17 @@ func TestVisitAll(t *testing.T) {
 	assert.Equal(expectedNodeValues, visitedNodeValues)
 
 }
+
+func TestFindByValueSearchesNestedValues(t *testing.T) {
+	tree := New()
+	branch := tree.AddBranch("branch")
+	branch.AddMetaNode("target", "different")
+	want := branch.AddBranch("target")
+
+	if got := tree.FindByValue("target"); got != want {
+		t.Fatalf("FindByValue returned %v, want the target branch", got)
+	}
+	if got := tree.FindByValue("missing"); got != nil {
+		t.Fatalf("FindByValue found a missing value: %v", got)
+	}
+}
